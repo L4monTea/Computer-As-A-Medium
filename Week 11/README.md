@@ -83,11 +83,10 @@ public class PlayerHealth : MonoBehaviour
     }
 }
 ### Trap Script
-    using UnityEngine;
-
-public class Trap : MonoBehaviour
+    public class Trap : MonoBehaviour
 {
     public PlayerHealth playerHealth;
+    public GameObject vfx;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -105,9 +104,13 @@ public class Trap : MonoBehaviour
         if (collision.CompareTag("Player"))
         {
             playerHealth.health -= 10;
+
+            vfx.SetActive(false);
+            vfx.SetActive(true);
         }
     }
 }
+
 ### Healthpack Script
 using UnityEngine;
 
